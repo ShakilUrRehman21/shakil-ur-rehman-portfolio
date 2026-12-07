@@ -8,7 +8,7 @@ import { GithubIcon } from "./Icons";
 import ProjectVisual from "./ProjectVisual";
 import { projects, DOMAINS } from "../data/projects";
 
-const FEATURED = ["repolens", "taskflow", "crashledger"];
+const FEATURED = ["foodwise", "queryopt", "enterprisebrain"];
 
 // Counts from the "before" number to the "after" number when scrolled into view
 function Metric({ metric, color }) {

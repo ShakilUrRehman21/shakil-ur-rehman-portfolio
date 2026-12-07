@@ -7,7 +7,7 @@ import { openSource } from "../data/resume";
 
 export default function OpenSource() {
   const { playSound } = useApp();
-  const prCount = openSource.reduce((n, o) => n + o.prs.length, 0);
+  const prCount = openSource.reduce((n, o) => n + (o.totalPrs ?? o.prs.length), 0);
 
   return (
     <section id="open-source" className="relative px-4 sm:px-6 lg:px-8 py-20 sm:py-24 bg-sunken/50 border-y border-line/10">
@@ -16,7 +16,7 @@ export default function OpenSource() {
           <div className="lg:sticky lg:top-28">
             <h2 className="h-section">Open source</h2>
             <p className="mt-2.5 text-[15px] text-muted max-w-[38ch]">
-              Fixes and tests contributed to the frameworks I build with, including merged PRs in React, Next.js and Spring Boot.
+              Fixes and tests contributed to the frameworks and tools I build with, including merged PRs in three.js, Spring Boot, React, Next.js, Babylon.js, Vite and VS Code.
             </p>
             <p className="mt-5 flex gap-6 text-[13px] text-muted">
               <span>
@@ -61,7 +61,7 @@ export default function OpenSource() {
                   </p>
                   <p className="mt-0.5 text-[14px] leading-relaxed text-ink/80">{o.what}</p>
                 </div>
-                <div className="shrink-0 flex flex-wrap gap-1.5 w-full sm:w-auto pl-14 sm:pl-0">
+                <div className="shrink-0 flex flex-wrap gap-1.5 w-full sm:w-auto sm:max-w-[260px] sm:justify-end pl-14 sm:pl-0">
                   {o.prs.map((pr) => (
                     <a
                       key={pr.n}

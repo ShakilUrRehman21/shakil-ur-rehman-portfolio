@@ -17,7 +17,7 @@ function H({ children }) {
 }
 
 export default function ResumeModal({ isOpen, onClose }) {
-  const featured = ["repolens", "taskflow", "crashledger"].map((id) => projects.find((p) => p.id === id));
+  const featured = ["foodwise", "queryopt", "enterprisebrain"].map((id) => projects.find((p) => p.id === id));
 
   return (
     <Dialog open={isOpen} onClose={onClose} label="Résumé" maxWidth="max-w-3xl">
@@ -46,7 +46,7 @@ export default function ResumeModal({ isOpen, onClose }) {
         </motion.header>
 
         <motion.p variants={item} className="mt-5 leading-relaxed text-ink/85">
-          {summary} Merged PRs in React, Next.js, and Spring Boot.
+          {summary} Merged PRs in three.js, Spring Boot, React, Next.js, Vite, and VS Code.
         </motion.p>
 
         <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-7">

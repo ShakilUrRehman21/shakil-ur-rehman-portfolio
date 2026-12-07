@@ -10,47 +10,99 @@ export const DOMAINS = {
 
 export const projects = [
   {
-    id: "taskflow",
-    title: "TaskFlow",
-    subtitle: "Task management system",
-    category: "systems",
-    domain: "mint",
-    badge: "Full-stack task manager",
-    image: null,
-    liveUrl: "https://task-management-system-teal-gamma-52.vercel.app/login",
-    githubUrl: "https://github.com/ShakilUrRehman21/task-management-system",
-    tags: ["Next.js 16", "TypeScript", "Express.js", "Prisma", "PostgreSQL", "TanStack Query", "Tailwind CSS"],
-    summary:
-      "Task manager with a Next.js client on TanStack Query, an Express.js and Prisma API with pagination, search and filters, and JWT auth with refresh cookies.",
+    id: "enterprisebrain",
+    title: "Enterprise Brain",
+    subtitle: "Permission-aware RAG & citation engine",
+    category: "ai",
+    domain: "orchid",
+    badge: "Grounded Enterprise RAG",
+    image: "/enterprise-brain.png",
+    liveUrl: "https://enterprise-brain-sooty.vercel.app/",
+    githubUrl: "https://github.com/ShakilUrRehman21/enterprise-brain",
+    tags: ["Next.js 15", "FastAPI", "SQLAlchemy", "PostgreSQL", "Gemini API", "BM25 + Vector"],
     featured: true,
+    metric: { from: "0", to: "29/31", unit: "benchmark", note: "grounded answers with 0 permission leaks and 100% refusal on unanswerable queries" },
     bullets: [
-      "Developed the Next.js client with TanStack Query hooks that cache per filter and refetch after each mutation.",
-      "Engineered server-side pagination, case-insensitive search, and status filters with central error handling.",
-      "Issued 15-minute JWT access tokens and 7-day httpOnly refresh cookies, renewed via an Axios interceptor.",
+      "Enforced SQL-level document ACLs before scoring (Everyone, Specific people, Only me), returning 404 to unauthorized users.",
+      "Combined BM25 keyword relevance and vector similarity with reciprocal rank fusion and strict passage-citation validation.",
+      "Built an automated 31-question answer-quality benchmark and 50-test pytest suite with CI Docker build verification.",
     ],
+    summary:
+      "Permission-aware knowledge assistant where every claim links to the exact source passage and unauthorized or uncovered queries are declined.",
     highlights: [
-      "TanStack Query hooks that cache per filter and refetch after each mutation",
-      "Server-side pagination, case-insensitive search, and status filters",
-      "15-minute JWT access tokens with 7-day httpOnly refresh cookies",
+      "Hybrid BM25 + vector retrieval fused via reciprocal rank fusion with model-tagged embeddings",
+      "Automated citation validator that renumbers sources and rejects uncited LLM claims",
+      "Offline fallback quoting matching sentences verbatim when no Gemini API key is configured",
     ],
   },
   {
-    id: "syncworld",
-    title: "SyncWorld",
-    subtitle: "Distributed real-time workspace",
+    id: "queryopt",
+    title: "QueryOpt",
+    subtitle: "SQL optimizer & relational execution lab",
+    category: "systems",
+    domain: "cobalt",
+    badge: "Query Optimizer & Visualizer",
+    image: "/queryopt.png",
+    liveUrl: "https://queryopt.vercel.app/",
+    githubUrl: "https://github.com/ShakilUrRehman21/queryopt",
+    tags: ["Python", "FastAPI", "React", "TypeScript", "React Flow", "DuckDB"],
+    featured: true,
+    metric: { from: "1", to: "3.6x", unit: "speedup", note: "cost-based join reordering vs. heuristic baseline (W3)" },
+    bullets: [
+      "Built a multi-dialect SQL optimizer across 8 dialects with semantic-equivalent rewrites verified against MySQL and DuckDB.",
+      "Implemented Naive, Rule-Based, and System R Cost-Based optimizers with HyperLogLog and equi-depth histogram stats on a Volcano engine.",
+      "Visualized physical plan DAGs in React Flow with operator cost/cardinality inspection and a 357-test automated suite.",
+    ],
+    summary:
+      "Multi-dialect SQL optimizer and relational research engine with Volcano iterator execution, System R cost-based join enumeration, and interactive plan DAGs.",
+    highlights: [
+      "Semantic-equivalent SQL rewrites across 8 dialects verified against real MySQL and DuckDB suites",
+      "Pluggable Naive, Rule-Based, and Cost-Based optimizers with HyperLogLog and equi-depth histograms",
+      "357 automated tests covering AST rewrites, cardinality estimation, and Volcano iterator operators",
+    ],
+  },
+  {
+    id: "foodwise",
+    title: "FoodWise",
+    subtitle: "Household kitchen & expiry intelligence",
     category: "systems",
     domain: "mint",
-    badge: "Real-Time Distributed System",
-    image: "/syncworld.png",
-    liveUrl: "https://sync-world.onrender.com/",
-    githubUrl: "https://github.com/ShakilUrRehman21/Sync_World",
-    tags: ["WebSockets", "OpenJDK 21", "Vector Canvas", "<60ms Sync"],
+    badge: "Kitchen & Expiry Platform",
+    image: "/foodwise.png",
+    liveUrl: "https://foodwise-web-kzps.onrender.com/",
+    githubUrl: "https://github.com/ShakilUrRehman21/foodwise",
+    tags: ["Next.js 15", "Spring Boot 3.5", "Java 21", "PostgreSQL", "Tesseract OCR", "Docker"],
+    featured: true,
+    bullets: [
+      "Engineered row-locked PostgreSQL inventory transactions and an append-only event ledger across 206 Indian grocery items.",
+      "Built an offline receipt-scanning pipeline with Tesseract 5 OCR, Indian retailer parsers, and mandatory line-item review.",
+      "Implemented expiry triage and 83 readiness-ranked recipes that deduct soonest-expiring stock first when cooked.",
+    ],
     summary:
-      "Low-latency distributed workspace with multi-user vector canvas synchronization, remote cursor presence mesh, and an in-browser sandbox compiler.",
+      "Kitchen inventory and waste-reduction platform for Indian households with Tesseract receipt OCR, expiry triage, and readiness-ranked recipe suggestions.",
     highlights: [
-      "Sub-60ms bi-directional state synchronization via low-overhead WebSocket frames",
-      "In-browser Java compilation engine executing code inside isolated sandboxes",
-      "High-performance HTML5 Canvas rendering supporting concurrent multi-user drawings",
+      "Row-locked inventory transactions with an append-only event ledger across 206 seeded Indian grocery items",
+      "Receipt scanning pipeline using local Tesseract 5 OCR, Indian retailer parsers, and mandatory review",
+      "83 seeded recipes ranked by expiring-ingredient readiness, Jain diet filters, and shared kitchen lists",
+    ],
+  },
+  {
+    id: "modui",
+    title: "ModUI",
+    subtitle: "Zero-dependency React 19 UI primitives",
+    category: "systems",
+    domain: "marigold",
+    badge: "47+ Interactive Primitives",
+    image: "/modui.png",
+    liveUrl: "https://modui-six.vercel.app/",
+    githubUrl: "https://github.com/ShakilUrRehman21/modui",
+    tags: ["React 19", "TypeScript", "CSS Custom Properties", "Web Audio API", "Vitest"],
+    summary:
+      "Library of 47+ zero-dependency React 19 UI primitives built with pure CSS custom properties, spring physics, and synthesized Web Audio haptics.",
+    highlights: [
+      "Copy-paste .tsx and .css component pairs with zero Tailwind or runtime styling dependencies",
+      "GPU-composited 3D perspective cards, HTML5 Canvas vector grids, and kinetic SVG text morphs",
+      "Synthesized Web Audio API oscillator haptics with full keyboard navigation and reduced-motion support",
     ],
   },
   {
@@ -145,44 +197,6 @@ export const projects = [
     ],
   },
   {
-    id: "digitalmemoryvault",
-    title: "Digital Memory Vault",
-    subtitle: "Behavioral decision intelligence",
-    category: "ai",
-    domain: "orchid",
-    badge: "Decision Intelligence & Scoring",
-    image: "/digital-memory-vault.png",
-    liveUrl: "https://digital-memory-vault-weld.vercel.app/",
-    githubUrl: "https://github.com/ShakilUrRehman21/digital-memory-vault",
-    tags: ["Next.js 14", "TypeScript", "Brier Calibration", "PostgreSQL"],
-    summary:
-      "Cognitive analytics engine logging pre-commitment rationales at T=0, calculating mathematical Brier calibration scores, and mitigating hindsight bias.",
-    highlights: [
-      "Mathematical Brier Score calibration tracking predictive confidence accuracy over time",
-      "Pre-mortem & post-mortem decision review loops mitigating retrospective rationalization",
-      "PostgreSQL database with indexed timeline queries for cognitive bias identification",
-    ],
-  },
-  {
-    id: "coursegen",
-    title: "CourseGen AI",
-    subtitle: "Autonomous curriculum generator",
-    category: "ai",
-    domain: "orchid",
-    badge: "Autonomous AI Platform",
-    image: "/coursegen-ai.png",
-    liveUrl: "https://course-gen-ai-ten.vercel.app/",
-    githubUrl: "https://github.com/ShakilUrRehman21/CourseGen_AI",
-    tags: ["Next.js 14", "Gemini API", "PostgreSQL", "Drizzle ORM"],
-    summary:
-      "Autonomous education engine generating multi-chapter curricula with integrated YouTube educational search, Neon PostgreSQL, and Clerk auth.",
-    highlights: [
-      "Structured multi-step curriculum synthesis with Google Gemini API",
-      "Automated YouTube Data API integration fetching relevant chapter lectures",
-      "Drizzle ORM schemas managing user enrollments, lessons, and course progress",
-    ],
-  },
-  {
     id: "prepmaster",
     title: "PrepMaster Studio",
     subtitle: "Technical & behavioral mock studio",
@@ -207,24 +221,84 @@ export const getProject = (id) => projects.find((p) => p.id === id);
 
 // Long-form case study content, keyed by project id
 export const caseStudies = {
-  taskflow: {
-    title: "TaskFlow – Task Management System",
-    category: "Full-stack task manager with JWT auth",
-    badges: ["Next.js 16", "TypeScript", "Express.js", "Prisma", "PostgreSQL", "TanStack Query", "Tailwind CSS"],
+  enterprisebrain: {
+    title: "Enterprise Brain – Permission-Aware RAG & Citation Engine",
+    category: "Grounded Enterprise Knowledge Assistant",
+    badges: ["Next.js 15", "React 19", "FastAPI", "SQLAlchemy 2", "PostgreSQL", "Gemini API"],
     overview:
-      "A task management system with a Next.js client and an Express.js API backed by Prisma and PostgreSQL. Tasks can be searched, filtered by status and paged on the server, and sessions are kept alive with short-lived access tokens and refresh cookies.",
-    role: "Full Stack Developer",
+      "Permission-aware document Q&A platform where every generated claim links to the exact source passage it came from. Access rules are enforced in SQL before scoring so restricted documents are never leaked.",
+    role: "Full Stack & AI Systems Engineer",
     impact:
-      "Built both sides end to end: the TanStack Query client, the Express.js REST API, the Prisma schema, and the token-based auth flow.",
+      "Achieved 29/31 on the answer-quality benchmark with 0 permission leaks and 100% refusal on unanswerable queries, backed by 50 automated backend tests.",
     keyChallenges: [
-      "Keeping the client cache correct per filter and refetching after each mutation without stale lists.",
-      "Server-side pagination, case-insensitive search, and status filters with central error handling.",
-      "Renewing 15-minute access tokens from a 7-day httpOnly refresh cookie transparently via an Axios interceptor.",
+      "Enforcing document ACLs (Everyone, Specific people, Only me) at the SQL retrieval layer before ranking.",
+      "Preventing LLM hallucinations by validating every citation against retrieved passages and rejecting uncited claims.",
+      "Supporting full offline operation with verbatim sentence quoting when no Gemini API key is configured.",
     ],
     highlights: [
-      "Developed the Next.js client with TanStack Query hooks that cache per filter and refetch after each mutation.",
-      "Engineered server-side pagination, case-insensitive search, and status filters with central error handling.",
-      "Issued 15-minute JWT access tokens and 7-day httpOnly refresh cookies, renewed via an Axios interceptor.",
+      "Hybrid BM25 + vector similarity search fused with reciprocal rank fusion and model-tagged embeddings.",
+      "Relevance gate that declines out-of-scope questions instead of guessing.",
+      "Automated 31-question evaluation benchmark runnable directly from the admin UI or CLI.",
+    ],
+  },
+  queryopt: {
+    title: "QueryOpt – SQL Optimizer & Relational Execution Lab",
+    category: "Multi-Dialect SQL Optimization & Volcano Execution Engine",
+    badges: ["Python", "FastAPI", "React", "TypeScript", "React Flow", "DuckDB", "MySQL"],
+    overview:
+      "An interactive SQL optimization studio and modular relational database research engine. Users paste queries across 8 SQL dialects to get guaranteed-equivalent rewrites, index advice, and interactive physical plan DAGs.",
+    role: "Systems & Full Stack Engineer",
+    impact:
+      "Built a 357-test optimizer and Volcano execution suite with semantic equivalence proofs on MySQL and DuckDB, demonstrating up to 3.6x cost-based join speedups.",
+    keyChallenges: [
+      "Separating guaranteed-equivalent automatic rewrites from data-dependent suggestions so query semantics never change.",
+      "Implementing System R dynamic programming join enumeration with HyperLogLog and equi-depth histogram statistics.",
+      "Verifying learned neural cardinality estimators and LLM-guided plans against the engine oracle.",
+    ],
+    highlights: [
+      "Supports PostgreSQL, MySQL, SQLite, SQL Server, Oracle, BigQuery, Snowflake, and DuckDB.",
+      "Interactive React Flow plan DAG inspecting estimated vs. actual rows, Q-error, and applied rewrite rules.",
+      "Pluggable Naive, Rule-Based, Cost-Based, Adaptive, and Learned optimizers on one Volcano iterator engine.",
+    ],
+  },
+  foodwise: {
+    title: "FoodWise – Household Kitchen & Expiry Intelligence",
+    category: "Full-Stack Inventory, Receipt OCR & Recipe Readiness Platform",
+    badges: ["Next.js 15", "React 19", "Spring Boot 3.5", "Java 21", "PostgreSQL 16", "Tesseract 5"],
+    overview:
+      "Kitchen companion for Indian households that tracks fridge, freezer, and pantry batches, triages expiring food, scans grocery receipts with local Tesseract OCR, and ranks recipes by what needs to be used first.",
+    role: "Full Stack Engineer",
+    impact:
+      "Engineered row-locked inventory transactions with an append-only event ledger, 206 seeded Indian grocery items, 83 recipes, and multi-kitchen RBAC.",
+    keyChallenges: [
+      "Building an offline receipt-scanning pipeline (grayscale, deskew, denoise, Tesseract OCR) tailored to Blinkit, Zepto, D-Mart, and kirana bills.",
+      "Preventing concurrent inventory race conditions using row-locked PostgreSQL transactions and Flyway migrations.",
+      "Deducting soonest-expiring stock first when marking recipes as cooked.",
+    ],
+    highlights: [
+      "Expiry triage (Fresh, Use soon, Today, Expired) with deduplicated morning digest scheduling.",
+      "83 Indian recipes scored by expiring-ingredient readiness, with Jain diet filters and serving scaling.",
+      "Shared kitchen shopping lists, leftover reuse ideas, and monthly spend vs. waste analytics.",
+    ],
+  },
+  modui: {
+    title: "ModUI – Zero-Dependency React 19 UI Primitives",
+    category: "Spring-Physics Motion & Web Audio Haptics Library",
+    badges: ["React 19", "TypeScript", "CSS Custom Properties", "Web Audio API", "HTML5 Canvas", "Vitest"],
+    overview:
+      "Open-source catalog of 47+ self-contained React 19 UI primitives built strictly with standard CSS custom properties, spring cubic-beziers, and real-time synthesized Web Audio haptics.",
+    role: "Creator & Frontend Architect",
+    impact:
+      "Shipped 47+ copy-pasteable .tsx + .css primitives with 49 prerendered routes, Vitest test coverage, and zero runtime styling dependencies.",
+    keyChallenges: [
+      "Achieving 60fps pointer-tracked 3D perspective cards, canvas vector grids, and pixel-mosaic reveals using only GPU-composited properties.",
+      "Synthesizing crisp tactile audio feedback via native Web Audio API oscillators without external audio files or AudioContext leaks.",
+      "Ensuring full keyboard navigation, visible focus rings, and prefers-reduced-motion compliance across every primitive.",
+    ],
+    highlights: [
+      "Zero Tailwind, Emotion, or styled-components lock-in—every primitive is an isolated .tsx + .css pair.",
+      "Includes magnetic vector grids, liquid SVG text morphs, prismatic border beams, and calligraphic signature pads.",
+      "Verified with Vitest component tests, TypeScript strict checks, and oxlint static analysis.",
     ],
   },
   framershowcase: {
@@ -267,26 +341,6 @@ export const caseStudies = {
       "Electric lime interactive dashboard featuring radial score gauges, debt matrices, and public shareable inspection links.",
     ],
   },
-  digitalmemoryvault: {
-    title: "Digital Memory Vault – Behavioral Decision Intelligence",
-    category: "Mathematical Calibration Engine & Cognitive Bias Analytics",
-    badges: ["Next.js 14", "TypeScript", "PostgreSQL", "Drizzle ORM", "Clerk Auth", "Brier Calibration"],
-    overview:
-      "Behavioral analytics and decision intelligence platform for founders, quants, and executives. Enforces pre-commitment logging (confidence, risk, emotional state) at T=0, computes mathematical Brier calibration scores against actual outcomes, and detects cognitive bias patterns.",
-    role: "Full Stack Software Engineer & Quantitative Model Developer",
-    impact:
-      "Built a mathematical Brier calibration scoring engine, pre-commitment state machines, and real-time cognitive bias detectors that measure strategic judgment without hindsight revisionism.",
-    keyChallenges: [
-      "Eliminating hindsight bias by locking down hypotheses, confidence levels, and psychological states at T=0 before outcomes occur.",
-      "Calculating empirical Brier calibration curves (Score: 100 - |confidence - outcome| * 10) across high-risk strategic bets.",
-      "Detecting cognitive bias vectors (optimism bias, panic reactions, timeline distortions) from post-mortem reflections.",
-    ],
-    highlights: [
-      "Pre-commitment decision registry with contextual immutable timestamping.",
-      "Calibration scatter plot and monthly trend visualizer measuring judgment accuracy.",
-      "Executive PDF dossier generator for board reviews and strategy post-mortems.",
-    ],
-  },
   crashledger: {
     title: "CrashLedger – Operational Failure & Incident Intelligence",
     category: "High-Availability SRE Incident Lifecycle Platform",
@@ -305,46 +359,6 @@ export const caseStudies = {
       "Automated failure recurrence algorithm that flags chronic component breakdowns before outages spread.",
       "Chronological incident event timeline logging detection, acknowledgment, mitigation, and resolution steps.",
       "Interactive analytics dashboard with flame orange UI telemetry and risk distribution charts.",
-    ],
-  },
-  coursegen: {
-    title: "CourseGen AI – Autonomous Curriculum & Video Platform",
-    category: "Autonomous AI Curriculum & Video Synthesis Platform",
-    badges: ["Next.js 14", "Gemini API", "PostgreSQL", "Drizzle ORM", "Clerk Auth"],
-    overview:
-      "Production-grade SaaS platform transforming raw educational topics into comprehensive, multi-chapter curricula with integrated YouTube educational search, Neon PostgreSQL & Clerk.",
-    role: "Full Stack Engineer & AI Pipeline Architect",
-    impact:
-      "Built an end-to-end curriculum generator featuring dynamic chapter generation with Gemini, automated YouTube educational video pairing, and Clerk authentication.",
-    keyChallenges: [
-      "Handling Gemini token rate limits and model deprecations with automated fallback chains.",
-      "Parsing non-deterministic LLM JSON outputs reliably without breaking runtime UI state.",
-      "Suppressing YouTube Data API v3 quota exhausts gracefully without halting chapter synthesis.",
-    ],
-    highlights: [
-      "Automated multi-tier fallback between gemini-flash-latest and lite variants.",
-      "Normalized Neon PostgreSQL relational schema for courses and sequential chapters using Drizzle ORM.",
-      "Firebase Cloud Storage asset integration for custom banner uploads and public shareable study links.",
-    ],
-  },
-  syncworld: {
-    title: "SyncWorld – Distributed Real-Time Workspace & Sandbox",
-    category: "Real-Time Distributed Collaborative Workspace & Compiler Sandbox",
-    badges: ["WebSockets", "Node.js", "Vector Canvas", "Compiler Diagnostics", "Docker"],
-    overview:
-      "High-performance collaborative platform combining a multi-tenant vector whiteboard, a multi-language IDE with compiler diagnostics, and an immutable audit trail.",
-    role: "Distributed Systems & Full Stack Engineer",
-    impact:
-      "Engineered sub-60ms multi-peer canvas and code editing over native WebSockets with OpenJDK Java compiler error parsing and persistent disk storage.",
-    keyChallenges: [
-      "Synchronizing high-frequency vector pen strokes and cursor coordinates without packet flooding.",
-      "Building in-browser compiler diagnostics for Java (OpenJDK 21 javac), Python, C++, and JavaScript V8 isolates.",
-      "Maintaining state consistency across multi-tab reconnects with atomic disk persistence.",
-    ],
-    highlights: [
-      "Multi-tenant vector canvas with smoothed cubic Bézier interpolation and remote cursor presence.",
-      "Detailed javac compiler error parsing with line/column carets, warning counters, and exit codes.",
-      "Audit mutation event stream tracking workspace actions with switchable team personas.",
     ],
   },
   prepmaster: {

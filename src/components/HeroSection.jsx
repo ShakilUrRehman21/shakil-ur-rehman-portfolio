@@ -60,7 +60,7 @@ export default function HeroSection() {
             <span className="w-6 h-6 rounded-full grid place-items-center bg-mint/15 text-mint">
               <GitMerge className="w-3.5 h-3.5" />
             </span>
-            Merged PRs in React, Next.js and Spring Boot
+            Merged PRs in three.js, Spring Boot, React, Next.js, Vite and VS Code
           </motion.a>
 
           <motion.div {...fade(0.58)} className="mt-7 flex flex-wrap items-center gap-2.5">
